@@ -1,0 +1,13 @@
+<!doctype html><meta charset="utf-8"><title>Gharkit materials</title>
+<style>body{font:13px/1.4 system-ui,sans-serif;margin:24px;background:#f6f5f0;color:#222}main{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}canvas{width:100%;aspect-ratio:1.4;border-radius:4px;display:block;margin-bottom:5px}</style>
+<h1>Gharkit materials</h1><main></main>
+<script type="module">
+import { materials, paint } from '../src/surfaces/index.js';
+for (const m of materials) {
+  const { mm, tile, flute } = m.recipe, wide = flute ? 240 : tile ? Math.min(mm[0], tile.mm[0] * 2.2) : Math.min(mm[0], 900);
+  const picture = paint(m.id), box = document.createElement('div'), c = document.createElement('canvas');
+  c.width = 420; c.height = 300; box.append(c, m.name); document.querySelector('main').append(box);
+  if (picture) c.getContext('2d').drawImage(picture, 0, 0, wide / mm[0] * 1024, Math.min(wide / 1.4, mm[1]) / mm[1] * 1024, 0, 0, 420, 300);
+}
+document.body.dataset.ready = materials.length;
+</script>

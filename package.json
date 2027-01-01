@@ -1,0 +1,59 @@
+{
+  "name": "gharkit",
+  "version": "0.1.0",
+  "description": "The parts of a house, from a bolt to a staircase: exact 3D from real sizes, written to the formats people open.",
+  "type": "module",
+  "main": "src/index.js",
+  "exports": {
+    ".": "./src/index.js",
+    "./surfaces": {
+      "types": "./src/surfaces/index.ts",
+      "default": "./src/surfaces/index.js"
+    }
+  },
+  "bin": {
+    "gharkit": "tools/cli.mjs"
+  },
+  "files": [
+    "src",
+    "tools/cli.mjs",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.launch.json && esbuild src/parts/launch.ts --format=esm --target=es2022 --charset=utf8 --outfile=src/parts/launch.js && esbuild src/surfaces/*.ts --format=esm --target=es2022 --charset=utf8 --outdir=src/surfaces",
+    "prepack": "npm run build",
+    "test": "node --test test/*.test.mjs",
+    "check": "node tools/check.mjs"
+  },
+  "dependencies": {
+    "earcut": "3.3.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0",
+    "typescript": "^5.9.3"
+  },
+  "license": "MIT",
+  "author": "LaunchWings (https://launchwings.com)",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/0prodigy/gharkit.git"
+  },
+  "homepage": "https://github.com/0prodigy/gharkit#readme",
+  "keywords": [
+    "house",
+    "building",
+    "ifc",
+    "bim",
+    "step",
+    "gltf",
+    "usdz",
+    "3d",
+    "materials",
+    "furniture",
+    "parametric"
+  ]
+}

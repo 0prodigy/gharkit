@@ -1,0 +1,22 @@
+{
+  "compilerOptions": {
+    "strict": true,
+    "noUncheckedIndexedAccess": false,
+    "target": "es2022",
+    "module": "nodenext",
+    "moduleResolution": "nodenext",
+    "allowJs": true,
+    "checkJs": false,
+    "noEmit": true,
+    "lib": [
+      "es2022",
+      "dom"
+    ],
+    "types": [],
+    "skipLibCheck": true
+  },
+  "files": [
+    "src/parts/launch.ts",
+    "src/surfaces/index.ts"
+  ]
+}

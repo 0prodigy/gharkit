@@ -1,0 +1,11 @@
+// What a part is made of: name, colour, how metallic and rough it looks, density in kg a cubic metre.
+const M = (n, colour, rough, metal, density, opacity = 1) => Object.freeze({ n, colour, rough, metal, density, opacity });
+export const MATERIALS = Object.freeze({
+  steel: M('Mild steel', '#9aa0a3', .45, .85, 7850), rebar: M('TMT steel', '#6d5648', .7, .6, 7850), zinc: M('Zinc-coated steel', '#c3c8cb', .35, .9, 7850), stainless: M('Stainless steel', '#cfd2d3', .25, .95, 7930),
+  iron: M('Wrought iron, painted', '#2d3133', .55, .5, 7850), brass: M('Brass', '#b99a4b', .3, .9, 8500), chrome: M('Chrome on brass', '#dfe3e5', .1, 1, 8500), aluminium: M('Aluminium', '#b9bdbf', .4, .85, 2700), copper: M('Copper', '#b87545', .35, .9, 8960),
+  brick: M('Burnt clay brick', '#a8513a', .95, 0, 1900), flyash: M('Fly ash brick', '#9a9890', .95, 0, 1800), aac: M('Aerated concrete', '#dcdcd6', .95, 0, 600), concrete: M('Concrete', '#a9a7a0', .9, 0, 2400), mortar: M('Mortar', '#8f8c85', .95, 0, 2100), plaster: M('Wall, plastered', '#ece8df', .95, 0, 1900),
+  pvc: M('uPVC, grey', '#8d9499', .5, 0, 1400), pvcw: M('uPVC, white', '#eef0ef', .45, 0, 1400), cpvc: M('CPVC, cream', '#e4d8b4', .5, 0, 1550), plastic: M('Plastic, white', '#f2f2ef', .4, 0, 1100), tank: M('Polyethylene, black', '#24282a', .7, 0, 950), rubber: M('Rubber', '#1f2122', .9, 0, 1200),
+  ceramic: M('Glazed ceramic', '#f7f7f4', .12, 0, 2300), tile: M('Vitrified tile', '#ddd6c8', .2, 0, 2300), granite: M('Granite', '#3b3d3f', .2, 0, 2700), marble: M('Marble', '#ece9e2', .15, 0, 2700), kota: M('Kota stone', '#7d8579', .5, 0, 2600), glass: M('Glass', '#b9d3d6', .05, 0, 2500, .35), mirror: M('Mirror', '#dfe8ea', .03, 1, 2500),
+  wood: M('Hardwood', '#9a683c', .6, 0, 750), ply: M('Plywood with laminate', '#c79f6d', .55, 0, 650), white: M('White laminate on board', '#f0eee8', .4, 0, 700), gypsum: M('Gypsum board', '#f1efe9', .95, 0, 750), fabric: M('Fabric on foam', '#7d8b86', .95, 0, 60), cloth: M('Curtain cloth', '#cdbfa6', .95, 0, 350), mattress: M('Mattress', '#efece4', .95, 0, 80),
+  cement: M('Cement in a bag', '#b7b1a2', .9, 0, 1440), paint: M('Paint', '#e9e4d8', .5, 0, 1300), solar: M('Solar cells', '#16243d', .15, .3, 2500), light: M('Light diffuser', '#fffdf2', .6, 0, 1190), leaf: M('Plant', '#4d7a46', .9, 0, 300), black: M('Black finish', '#1f2224', .35, .4, 1800),
+});
